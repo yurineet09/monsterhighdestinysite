@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" href="./ICONEMONSTRO-removebg-preview.png">
+    <title>O DIA QUE VOCÊ MORREU</title>
+
+    <!-- GSAP para tweens divertidos e animações fluidas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;800;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: -200px;
+            pointer-events: none;
+            z-index: -3;
+            opacity: .12;
+            background-image:
+                linear-gradient(45deg, #fff 25%, transparent 25%, transparent 75%, #fff 75%),
+                linear-gradient(45deg, #fff 25%, transparent 25%, transparent 75%, #fff 75%);
+            background-size: 70px 70px;
+            background-position: 0 0, 35px 35px;
+            animation: fundoMovimento 0.7s linear infinite;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: -200px;
+            pointer-events: none;
+            z-index: -4;
+            opacity: .06;
+            background-image:
+                repeating-linear-gradient(-45deg, transparent 0px, transparent 22px, #ff008c 22px, #ff008c 24px, transparent 24px, transparent 48px);
+            background-size: 120px 120px;
+            animation: fundoRosa 12s linear infinite;
+        }
+
+        @keyframes fundoMovimento {
+            from { background-position: 0 0, 35px 35px; }
+            to { background-position: 70px 70px, 105px 105px; }
+        }
+
+        @keyframes fundoRosa {
+            from { background-position: 0 0; }
+            to { background-position: -120px 120px; }
+        }
+
+        .simbolo {
+            position: fixed;
+            color: #ff008c;
+            opacity: .18;
+            font-size: 35px;
+            pointer-events: none;
+            z-index: -1;
+            animation: flutuar 7s ease-in-out infinite;
+        }
+
+        .simbolo-1 { left: 8%; top: 20%; }
+        .simbolo-2 { right: 8%; top: 35%; animation-delay: 2s; }
+        .simbolo-3 { left: 15%; bottom: 15%; animation-delay: 4s; }
+        .simbolo-4 { right: 15%; bottom: 25%; animation-delay: 1s; }
+
+        .pink { color: #ff008c; }
+
+        .site {
+            width: min(900px, 92%);
+            margin: 40px auto;
+            position: relative;
+        }
+
+        .main-box {
+            border: 3px solid #fff;
+            background: rgba(0, 0, 0, .94);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 0 1px #000, 0 0 35px rgba(255, 0, 140, .12);
+        }
+
+        .main-box::before,
+        .main-box::after {
+            content: "";
+            position: absolute;
+            width: 210px;
+            height: 13px;
+            background: #ff008c;
+            transform: rotate(-45deg);
+            box-shadow: 0 0 15px rgba(255, 0, 140, .7);
+        }
+
+        .main-box::before { top: 35px; left: -80px; }
+        .main-box::after { bottom: 35px; right: -80px; }
+
+        .top {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            border-bottom: 2px solid #fff;
+            padding-bottom: 28px;
+            margin-bottom: 35px;
+        }
+
+        .skull {
+            width: 235px;
+            height: 235px;
+            object-fit: contain;
+        }
+
+        .brand-small {
+            font-size: 52px;
+            letter-spacing: 10px;
+            color: #ff008c;
+            font-weight: 900;
+        }
+
+        h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(50px, 10vw, 100px);
+            line-height: .9;
+            letter-spacing: 2px;
+            text-shadow: 4px 4px 0 #000000, 7px 7px 0 #ff008c;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .intro p {
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .warning {
+            display: inline-block;
+            border: 2px solid #fff;
+            padding: 10px 18px;
+            margin-top: 18px;
+            color: #ff008c;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .form-area {
+            border: 2px solid #fff;
+            padding: 30px;
+            position: relative;
+        }
+
+        .form-area::before {
+            content: "\2726";
+            position: absolute;
+            top: -20px;
+            left: 25px;
+            background: #000;
+            padding: 0 12px;
+            color: #ff008c;
+            font-size: 26px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        input {
+            width: 100%;
+            height: 60px;
+            background: #000;
+            color: #fff;
+            border: 2px solid #fff;
+            padding: 0 18px;
+            font-size: 18px;
+            font-family: 'Montserrat', sans-serif;
+            outline: none;
+            transition: .2s;
+        }
+
+        input:hover, input:focus {
+            border-color: #ff008c;
+        }
+
+        input::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+        }
+
+        button {
+            width: 100%;
+            height: 65px;
+            margin-top: 20px;
+            background: #ff008c;
+            color: #000;
+            border: 3px solid #fff;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            letter-spacing: 3px;
+            cursor: pointer;
+        }
+
+        #erro {
+            display: none;
+            margin-top: 15px;
+            border: 2px solid #ff008c;
+            color: #ff008c;
+            padding: 12px;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        #resultado {
+            display: none;
+            margin-top: 35px;
+        }
+
+        .result-box {
+            border: 3px solid #fff;
+            background: #000;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .result-box::before {
+            content: "MORTE";
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ff008c;
+            color: #000;
+            padding: 5px 25px;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            border: 2px solid #fff;
+        }
+
+        .result-icon {
+            width: 105px;
+            height: 105px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .result-label {
+            font-size: 11px;
+            letter-spacing: 5px;
+            font-weight: 900;
+            margin-bottom: 18px;
+        }
+
+        #dataMorte {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(45px, 10vw, 90px);
+            color: #ff008c;
+            line-height: .9;
+            text-shadow: 3px 3px 0 #fff, 6px 6px 0 rgba(255, 0, 140, .4);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #fff;
+        }
+
+        footer p {
+            font-size: 9px;
+            letter-spacing: 3px;
+        }
+
+        .bones {
+            color: #ff008c;
+            font-size: 23px;
+            margin-bottom: 8px;
+            text-shadow: 0 0 10px #ff008c;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="simbolo simbolo-1">&#10022;</div>
+    <div class="simbolo simbolo-2">&#10022;</div>
+    <div class="simbolo simbolo-3">&#10022;</div>
+    <div class="simbolo simbolo-4">&#10022;</div>
+
+    <div class="site">
+        <main class="main-box">
+            <header class="top">
+                <img class="skull" src="https://static.wikia.nocookie.net/monsterhigh/images/e/e6/Site-logo.png/revision/latest?cb=20260509003420" alt="Ícone de caveira">
+                <div class="brand">
+                    <div class="brand-small">MONSTER DESTINY</div>
+                    <h1>O DIA QUE<br>VOCÊ <span class="pink">MORREU.</span></h1>
+                </div>
+            </header>
+
+            <section class="intro">
+                <p>Sua data de nascimento já estava escrita.</p>
+                <div class="warning"> DESCUBRA SEU DESTINO </div>
+            </section>
+
+            <section class="form-area">
+                <label for="nascimento">DATA DE NASCIMENTO</label>
+                <input type="date" id="nascimento">
+                <button onclick="calcularMorte()">CALCULAR MEU DESTINO</button>
+                <div id="erro">DATA DE NASCIMENTO INVÁLIDA OU IMPOSSÍVEL.</div>
+            </section>
+
+            <section id="resultado">
+                <div class="result-box">
+
+                     <div class="result-label">SEU DESTINO É...</div>
+                    <div id="dataMorte"></div>
+                    <img class="result-icon" src="https://upload.wikimedia.org/wikipedia/commons/5/59/Empty.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" alt="Caveira">
+                   
+                </div>
+            </section>
+
+            
+        </main>
+    </div>
+
+    <script>
+        const hoje = new Date().toISOString().split("T")[0];
+        document.getElementById("nascimento").setAttribute("max", hoje);
+
+        function calcularMorte() {
+            const input = document.getElementById("nascimento");
+            const resultado = document.getElementById("resultado");
+            const erro = document.getElementById("erro");
+            const dataMorte = document.getElementById("dataMorte");
+
+            if (!input.value) {
+                mostrarErro("Preencha sua data de nascimento.");
+                return;
+            }
+
+            const nascimento = new Date(input.value + "T00:00:00");
+            const dataAtual = new Date();
+
+            const anoMinimo = dataAtual.getFullYear() - 120;
+            if (isNaN(nascimento.getTime()) || nascimento > dataAtual || nascimento.getFullYear() < anoMinimo) {
+                mostrarErro("Insira uma data de nascimento válida e possível.");
+                return;
+            }
+
+            erro.style.display = "none";
+
+            const dia = nascimento.getDate();
+            const mes = nascimento.getMonth() + 1;
+            const ano = nascimento.getFullYear();
+
+            let numero = Math.abs((dia * 7919) + (mes * 104729) + (ano * 37));
+            const idade = 65 + (numero % 41);
+            
+            const morte = new Date(ano + idade, nascimento.getMonth(), nascimento.getDate());
+            morte.setDate(1 + (numero % 28));
+
+            const meses = [
+                "JANEIRO", "FEVEREIRO", "MARÇO", "ABRIL", "MAIO", "JUNHO",
+                "JULHO", "AGOSTO", "SETEMBRO", "OUTUBRO", "NOVEMBRO", "DEZEMBRO"
+            ];
+
+            const diaFinal = String(morte.getDate()).padStart(2, "0");
+            const mesFinal = meses[morte.getMonth()];
+            const anoFinal = morte.getFullYear();
+
+            dataMorte.innerHTML = `${diaFinal} DE ${mesFinal}<br>${anoFinal}`;
+            resultado.style.display = "block";
+
+            gsap.fromTo(".result-box", 
+                { scale: 0.8, opacity: 0, rotation: -3 }, 
+                { scale: 1, opacity: 1, rotation: 0, duration: 0.6, ease: "back.out(1.7)" }
+            );
+
+            gsap.fromTo("#dataMorte", 
+                { y: 30, opacity: 0 }, 
+                { y: 0, opacity: 1, duration: 0.5, delay: 0.2, ease: "power2.out" }
+            );
+
+            setTimeout(() => {
+                resultado.scrollIntoView({ behavior: "smooth", block: "center" });
+            }, 150);
+        }
+
+        function mostrarErro(mensagem) {
+            const erro = document.getElementById("erro");
+            const resultado = document.getElementById("resultado");
+            
+            erro.innerText = `${mensagem}`;
+            erro.style.display = "block";
+            resultado.style.display = "none";
+
+            gsap.fromTo("#erro", { x: -10 }, { x: 10, duration: 0.1, repeat: 5, yoyo: true, ease: "power1.inOut" });
+        }
+    </script>
+</body>
+
+</html>
